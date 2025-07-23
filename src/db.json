@@ -1,0 +1,27 @@
+{
+	"users": [
+		{
+			"id": "1",
+			"login": "kek",
+			"password": "qwerty",
+			"registered_at": "2020-06-01",
+			"role_id": "123"
+		}
+	],
+	"roles": [
+		{ "id": "0", "name": "admin" },
+		{ "id": "1", "name": "moderator" },
+		{ "id": "2", "name": "reader" },
+		{ "id": "3", "name": "guest" }
+	],
+	"posts": [
+		{
+			"id": "1",
+			"title": "title",
+			"image_url": "",
+			"content": "",
+			"published_at": ""
+		}
+	],
+	"comments": []
+}
