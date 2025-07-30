@@ -2,10 +2,10 @@
 	"users": [
 		{
 			"id": "1",
-			"login": "kek",
-			"password": "qwerty",
+			"login": "admin",
+			"password": "admin",
 			"registered_at": "2020-06-01",
-			"role_id": "123"
+			"role_id": "0"
 		}
 	],
 	"roles": [
