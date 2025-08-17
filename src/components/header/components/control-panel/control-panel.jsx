@@ -1,27 +1,57 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { Icon } from '../../../../components';
-import { Button } from './button';
+import { useDispatch, useSelector } from 'react-redux';
+import { Button, Icon } from '../../../../components';
 import styled from 'styled-components';
+import { ROLE } from '../../../../constants';
+import {
+	selectUserRole,
+	selectUserLogin,
+	selectUserSession,
+} from '../../../../selectors';
+import { logout } from '../../../../actions';
 
 const RightAligned = styled.div`
 	display: flex;
 	justify-content: flex-end;
+	align-items: center;
+`;
+
+const UserName = styled.div`
+	font-size: 18px;
+	font-weight: bold;
 `;
 
 const ControlPanelContainer = ({ className }) => {
 	const navigate = useNavigate();
+	const dispatch = useDispatch();
+	const roleId = useSelector(selectUserRole);
+	const login = useSelector(selectUserLogin);
+	const session = useSelector(selectUserSession);
 
 	return (
 		<div className={className}>
 			<RightAligned>
-				<Button width="100px" height="32px" to="/login">
-					Войти
-				</Button>
+				{roleId === ROLE.GUEST ? (
+					<Button width="100px" height="32px" to="/login">
+						<Link to="/login">Войти</Link>
+					</Button>
+				) : (
+					<>
+						<UserName>{login}</UserName>
+						<Link>
+							<Icon
+								faName="fa-sign-out"
+								margin="0 0 0 10px"
+								onClick={() => dispatch(logout(session))}
+							/>
+						</Link>
+					</>
+				)}
 			</RightAligned>
 			<RightAligned>
-				<div onClick={() => navigate(-1)}>
+				<Link onClick={() => navigate(-1)}>
 					<Icon faName="fa-backward" margin="10px 0 0 0" />
-				</div>
+				</Link>
 
 				<Link to="/post">
 					<Icon faName="fa-file-text-o" margin="10px 0 0 10px" />

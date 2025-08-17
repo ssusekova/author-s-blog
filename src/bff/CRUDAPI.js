@@ -1,9 +1,14 @@
-import config from '../config.json';
+import config from '../../config.json';
 
-const TODOS_ENDPOINT = config.BASE_URL + 'todos/';
+const BASE_URL = config.BASE_URL;
 
-const fetchServer = async (method = 'GET', { id, ...payload } = {}) => {
-	let url = TODOS_ENDPOINT;
+const fetchServer = async (
+	resource,
+	method = 'GET',
+	{ id, ...payload } = {},
+	customOptions = {},
+) => {
+	let url = BASE_URL + resource + '/';
 	if (id !== undefined) {
 		url += id;
 	}
@@ -11,6 +16,7 @@ const fetchServer = async (method = 'GET', { id, ...payload } = {}) => {
 	const init = {
 		method: method,
 		headers: { 'Content-Type': 'application/json;charset=utf-8' },
+		...customOptions,
 	};
 
 	if (method === 'POST' || method === 'PATCH') {
@@ -18,15 +24,21 @@ const fetchServer = async (method = 'GET', { id, ...payload } = {}) => {
 	}
 
 	const rawResponse = await fetch(url, init);
-
 	const response = await rawResponse.json();
 	return response;
 };
 
-export const TodosAPI = {
-	fetchAll: async () => await fetchServer('GET', {}),
-	fetchItemById: async (id) => await fetchServer('GET', { id: id }),
-	create: async (item) => await fetchServer('POST', item),
-	update: async (item) => await fetchServer('PATCH', item),
-	delete: async (id) => await fetchServer('DELETE', { id }),
-};
+export function getCRUDAPI(resource) {
+	return {
+		fetchAll: async (params = {}, options = {}) =>
+			await fetchServer(resource, 'GET', params, options),
+		fetchItemById: async (id, params = {}, options = {}) =>
+			await fetchServer(resource, 'GET', { id, ...params }, options),
+		create: async (data = {}, options = {}) =>
+			await fetchServer(resource, 'POST', data, options),
+		update: async (data = {}, options = {}) =>
+			await fetchServer(resource, 'PATCH', data, options),
+		delete: async (id, params = {}, options = {}) =>
+			await fetchServer(resource, 'DELETE', { id, ...params }, options),
+	};
+}

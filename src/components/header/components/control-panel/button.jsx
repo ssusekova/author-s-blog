@@ -3,7 +3,7 @@ import styled from 'styled-components';
 
 const ButtonContainer = ({ className, to }) => (
 	<Link to={to}>
-		<button className={className}></button>
+		<button className={className} />
 	</Link>
 );
 
