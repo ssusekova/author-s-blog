@@ -3,11 +3,12 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { Link, Navigate } from 'react-router-dom';
 import { authorizationSchema as authSchema } from './authorizationSchema';
 import { server } from '../../bff';
-import { Button, H2, Input } from '../../components';
+import { ErrorMessage, Button, H2, Input } from '../../components';
+import { useResetForm } from '../../hooks/';
 import { setUser } from '../../actions';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import styled from 'styled-components';
-import { useDispatch, useStore, useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { selectUserRole } from '../../selectors';
 import { ROLE } from '../../constants';
 
@@ -16,13 +17,6 @@ const StyledLink = styled(Link)`
 	text-decoration: underline;
 	margin: 20px 0;
 	font-size: 18px;
-`;
-
-const ErrorMessage = styled.div`
-	margin: 10px 0 0;
-	padding: 10px;
-	font-size: 18px;
-	background-color: #fcadad;
 `;
 
 const AuthorizationContainer = ({ className }) => {
@@ -41,20 +35,8 @@ const AuthorizationContainer = ({ className }) => {
 
 	const [serverError, setServerError] = useState();
 	const dispatch = useDispatch();
-	const store = useStore();
 
-	useEffect(() => {
-		let currentWasLogout = store.getState().app.wasLogout;
-
-		return store.subscribe(() => {
-			let previousWasLogout = currentWasLogout;
-			currentWasLogout = store.getState().app.wasLogout;
-
-			if (currentWasLogout !== previousWasLogout) {
-				reset();
-			}
-		});
-	}, [reset, store]);
+	useResetForm(reset);
 
 	const roleId = useSelector(selectUserRole);
 	if (roleId !== ROLE.GUEST) {
@@ -84,7 +66,7 @@ const AuthorizationContainer = ({ className }) => {
 					{...register('login', { onChange: () => setServerError(null) })}
 				/>
 				<Input
-					type="text"
+					type="password"
 					placeholder="Пароль..."
 					{...register('password', { onChange: () => setServerError(null) })}
 				/>

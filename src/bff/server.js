@@ -9,7 +9,6 @@ export const server = {
 
 	async authorise(login, password) {
 		const user = await getUser(login);
-		console.log('user', user);
 
 		if (!user) {
 			return {
@@ -37,29 +36,24 @@ export const server = {
 	},
 
 	async register(login, password) {
-		const user = getUser(login);
+		const existedUser = await getUser(login);
 
-		if (!user) {
+		if (existedUser) {
 			return {
 				error: 'Такой логин уже занят',
 				res: null,
 			};
 		}
 
-		await addUser(login, password);
+		const user = await addUser(login, password);
 		return {
 			error: null,
 			res: {
 				id: user.id,
 				login: user.login,
 				roleId: user.role_id,
-				session: sessions.add(user),
+				session: sessions.create(user),
 			},
 		};
-
-		// return {
-		// 	error: null,
-		// 	res: createSession(user.role_id),
-		// };
 	},
 };

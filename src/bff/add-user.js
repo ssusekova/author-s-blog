@@ -2,7 +2,7 @@ import { getCRUDAPI } from './CRUDAPI';
 
 const UsersAPI = getCRUDAPI('users');
 export const addUser = async (login, password) => {
-	await UsersAPI.create({
+	return UsersAPI.create({
 		login,
 		password,
 		registered_at: new Date(),

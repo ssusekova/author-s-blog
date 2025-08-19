@@ -13,6 +13,15 @@ const fetchServer = async (
 		url += id;
 	}
 
+	if (
+		(method === 'GET' || method === 'DELETE') &&
+		payload &&
+		Object.keys(payload).length > 0
+	) {
+		const search = new URLSearchParams(payload).toString();
+		url += (url.includes('?') ? '&' : '?') + search;
+	}
+
 	const init = {
 		method: method,
 		headers: { 'Content-Type': 'application/json;charset=utf-8' },
