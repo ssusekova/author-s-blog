@@ -47,6 +47,8 @@ export function getCRUDAPI(resource) {
 			await fetchServer(resource, 'POST', data, options),
 		update: async (data = {}, options = {}) =>
 			await fetchServer(resource, 'PATCH', data, options),
+		replace: async (data = {}, options = {}) =>
+			await fetchServer(resource, 'PUT', data, options),
 		delete: async (id, params = {}, options = {}) =>
 			await fetchServer(resource, 'DELETE', { id, ...params }, options),
 	};

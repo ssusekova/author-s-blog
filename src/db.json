@@ -1,53 +1,39 @@
 {
-  "users": [
-    {
-      "id": "1",
-      "login": "admin",
-      "password": "admin",
-      "registered_at": "2020-06-01",
-      "role_id": "0"
-    },
-    {
-      "login": "admin1",
-      "password": "123",
-      "registered_at": "2025-08-19T13:59:13.025Z",
-      "role_id": "2",
-      "id": "2GcoiIJ"
-    },
-    {
-      "login": "admin3",
-      "password": "123",
-      "registered_at": "2025-08-19T14:07:15.997Z",
-      "role_id": "2",
-      "id": "Pr00gto"
-    }
-  ],
-  "roles": [
-    {
-      "id": "0",
-      "name": "admin"
-    },
-    {
-      "id": "1",
-      "name": "moderator"
-    },
-    {
-      "id": "2",
-      "name": "reader"
-    },
-    {
-      "id": "3",
-      "name": "guest"
-    }
-  ],
-  "posts": [
-    {
-      "id": "1",
-      "title": "title",
-      "image_url": "",
-      "content": "",
-      "published_at": ""
-    }
-  ],
-  "comments": []
+	"users": [
+		{
+			"id": "1",
+			"login": "admin",
+			"password": "admin",
+			"registered_at": "2020-06-01",
+			"role_id": 0
+		}
+	],
+	"roles": [
+		{
+			"id": 0,
+			"name": "Администратор"
+		},
+		{
+			"id": 1,
+			"name": "Модератор"
+		},
+		{
+			"id": 2,
+			"name": "Читатель"
+		},
+		{
+			"id": 3,
+			"name": "Гость"
+		}
+	],
+	"posts": [
+		{
+			"id": "1",
+			"title": "title",
+			"image_url": "",
+			"content": "",
+			"published_at": ""
+		}
+	],
+	"comments": []
 }
