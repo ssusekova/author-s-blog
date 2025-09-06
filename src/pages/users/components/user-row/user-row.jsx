@@ -52,7 +52,7 @@ const UserRowContainer = ({
 					</div>
 				</div>
 			</TableRow>
-			<Icon faName="fa-trash-o" margin="0 0 0 10px" onClick={onUserRemove} />
+			<Icon faName="fa-trash-o" margin="10px 0 0 10px" onClick={onUserRemove} />
 		</div>
 	);
 };
